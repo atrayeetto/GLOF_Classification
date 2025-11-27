@@ -1,0 +1,278 @@
+/* --- Base Styles --- */
+/* --- Base & Typography --- */
+body {
+    font-family: 'Open Sans', sans-serif;
+    margin: 0;
+    color: #e0e0e0; /* Default light text color for dark backgrounds */
+    background-color: #1a1a2e; /* Fallback background */
+    min-height: 100vh;
+    position: relative; /* For overlay */
+    overflow: hidden; /* Prevent body scroll with fixed layout */
+}
+
+.page-overlay {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /*
+      IMPORTANT: Replace with your image path!
+      Ensure assets/images/background.jpg exists
+    */
+    background-image: url('./background.jpg');
+    background-size: cover;
+    background-position: center center;
+    background-attachment: fixed;
+    /* Dark semi-transparent overlay to make text readable */
+    background-color: rgba(20, 25, 40, 0.85); /* Adjust opacity (last value) */
+    background-blend-mode: multiply; /* Blends color with image */
+    z-index: -1; /* Behind all content */
+}
+
+.page-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    position: relative; /* To be above the overlay */
+    z-index: 1;
+}
+
+h1, h2, h3, h4, h5, h6, .navbar-brand, .sidebar-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 500;
+}
+
+/* --- Navbar --- */
+.app-navbar {
+    background-color: rgba(15, 20, 30, 0.7); /* Darker, semi-transparent */
+    backdrop-filter: blur(8px); /* Frosted glass effect (browser support varies) */
+    -webkit-backdrop-filter: blur(8px); /* For Safari */
+    padding: 0.75rem 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    flex-shrink: 0; /* Prevent navbar from shrinking */
+}
+.app-navbar .navbar-brand {
+    color: #b3e5fc; /* Light icy blue */
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+.app-navbar .navbar-brand .fas {
+    margin-right: 10px;
+    color: #81d4fa; /* Slightly different shade for icon */
+}
+.app-navbar .navbar-text {
+    color: #a7d7f9;
+    font-size: 0.9rem;
+}
+
+/* --- Main Content Layout --- */
+.main-content-wrapper {
+    display: flex;
+    flex-grow: 1; /* Takes remaining vertical space */
+    overflow: hidden; /* Important for flex children with overflow */
+    padding: 20px; /* Add some padding around the main content area */
+    gap: 20px; /* Space between sidebar and map */
+}
+
+/* --- Sidebar --- */
+.sidebar {
+    width: 340px; /* Slightly wider sidebar */
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* Space between sidebar cards */
+}
+
+.sidebar-card {
+    background-color: rgba(30, 40, 60, 0.75); /* Semi-transparent dark blue */
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    overflow-y: auto; /* If a card's content gets too long */
+}
+.sidebar-card:first-child {
+    flex-shrink: 0; /* Input card shouldn't shrink as much */
+}
+.sidebar-card:last-child {
+    flex-grow: 1; /* Results card can grow to fill space */
+    display: flex;
+    flex-direction: column;
+}
+
+
+.sidebar-title {
+    font-size: 1.2rem;
+    color: #81d4fa; /* Icy blue */
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(129, 212, 250, 0.3);
+}
+.sidebar-title .fas {
+    margin-right: 10px;
+    color: #b3e5fc;
+}
+
+.form-group label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #b0bec5; /* Lighter gray for labels */
+}
+
+.form-control {
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #eceff1; /* Light text for input */
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+.form-control:focus {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-color: #81d4fa;
+    box-shadow: 0 0 0 0.2rem rgba(129, 212, 250, 0.25);
+    color: #fff;
+}
+.form-control::placeholder {
+    color: #90a4ae;
+}
+
+.btn-analyze {
+    background: linear-gradient(45deg, #1e88e5, #00acc1); /* Blue-teal gradient */
+    border: none;
+    color: white;
+    padding: 10px 15px;
+    font-weight: 500;
+    font-family: 'Montserrat', sans-serif;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+.btn-analyze:hover {
+    background: linear-gradient(45deg, #1565c0, #00838f);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    transform: translateY(-2px);
+    color: white;
+}
+.btn-analyze:active {
+    transform: translateY(0px);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+.btn-analyze .fas {
+    margin-right: 8px;
+}
+
+/* --- Map Area --- */
+.map-area {
+    flex-grow: 1;
+    display: flex;
+    border-radius: 10px;
+    overflow: hidden; /* To clip map corners to border-radius */
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+}
+/* Customize Leaflet popup style */
+.leaflet-popup-content-wrapper {
+    background-color: rgba(30, 40, 60, 0.9) !important;
+    color: #e0e0e0 !important;
+    border-radius: 6px !important;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.4) !important;
+}
+.leaflet-popup-content {
+    font-size: 0.9rem !important;
+}
+.leaflet-popup-tip {
+    background-color: rgba(30, 40, 60, 0.9) !important;
+}
+
+
+/* --- Results Area Styling --- */
+#resultsArea {
+    color: #cfd8dc; /* Light gray-blue for results text */
+    flex-grow: 1; /* Allow results area to take space in its card */
+}
+.text-muted-light {
+    color: #90a4ae !important;
+}
+#resultsArea .result-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 5px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.95rem;
+}
+#resultsArea .result-item:last-child {
+    border-bottom: none;
+}
+#resultsArea .result-item strong {
+    color: #b3e5fc; /* Icy blue for keys */
+    font-weight: 500;
+}
+#resultsArea .badge {
+    font-size: 0.9rem;
+    padding: 0.5em 0.8em;
+    font-weight: 500;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+/* Custom Badge colors (adjust as needed) */
+.badge-danger { background-color: #e53935; color: white;}    /* High */
+.badge-warning { background-color: #ffb300; color: #212529;} /* Medium */
+.badge-success { background-color: #43a047; color: white;}   /* Low */
+.badge-info { background-color: #039be5; color: white;}      /* Default/Other */
+.badge-secondary { background-color: #78909c; color: white;} /* N/A */
+
+.custom-alert-danger {
+    background-color: rgba(220, 53, 69, 0.2);
+    border-color: rgba(220, 53, 69, 0.5);
+    color: #f8d7da;
+    border-radius: 5px;
+}
+#loadingIndicator .text-light { color: #b0bec5 !important; }
+
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 992px) { /* Adjust breakpoint as needed */
+    .main-content-wrapper {
+        flex-direction: column;
+        padding: 15px;
+        gap: 15px;
+    }
+    .sidebar {
+        width: 100%;
+        max-height: 45vh; /* Limit height and allow scroll */
+        flex-direction: row; /* Make cards side-by-side if space */
+        overflow-x: auto; /* If cards overflow horizontally */
+    }
+    .sidebar-card {
+        min-width: 300px; /* Ensure cards don't get too squished */
+        flex-basis: 50%; /* Try to make them take half width */
+    }
+    .map-area {
+        min-height: 50vh; /* Ensure map has decent height */
+    }
+}
+@media (max-width: 768px) {
+    .app-navbar .navbar-text {
+        display: none; /* Hide secondary text on small navbars */
+    }
+    .sidebar {
+        flex-direction: column; /* Stack cards vertically again on very small screens */
+        max-height: none;
+        overflow-x: visible;
+    }
+    .sidebar-card {
+        min-width: auto;
+        flex-basis: auto;
+    }
+}

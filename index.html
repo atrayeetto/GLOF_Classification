@@ -1,0 +1,92 @@
+      
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GLOF Vista - Interactive Risk Analyzer</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap CSS (still useful for grid and basic components) -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+     crossorigin=""/>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <!-- Custom CSS (MUST be after Bootstrap to override) -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page-overlay"></div> <!-- For background image effect -->
+
+    <div class="page-container">
+        <nav class="navbar app-navbar">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-mountain"></i> GLOF 
+            </a>
+            <span class="navbar-text">
+                Glacial Lake Outburst Flood Analyzer
+            </span>
+        </nav>
+
+        <main class="main-content-wrapper">
+            <aside class="sidebar">
+                <div class="sidebar-card">
+                    <h5 class="sidebar-title"><i class="fas fa-map-marked-alt"></i> Select Location</h5>
+                    <form id="glofForm">
+                        <div class="form-group">
+                            <label for="latitude">Latitude</label>
+                            <input type="number" step="any" class="form-control" id="latitude" placeholder="e.g., 27.9881" required >
+                        </div>
+                        <div class="form-group">
+                            <label for="longitude">Longitude</label>
+                            <input type="number" step="any" class="form-control" id="longitude" placeholder="e.g., 86.9250" required>
+                        </div>
+                        <button type="submit" class="btn btn-analyze btn-block">
+                            <i class="fas fa-cogs"></i> Analyze Risk
+                        </button>
+                    </form>
+                </div>
+
+                <div class="sidebar-card">
+                    <h5 class="sidebar-title"><i class="fas fa-chart-line"></i> Analysis Insight</h5>
+                    <div id="loadingIndicator" class="text-center py-3" style="display: none;">
+                        <div class="spinner-grow text-info" role="status">
+                            <span class="sr-only">Loading...</span>
+                        </div>
+                        <p class="mt-2 mb-0 text-light">Crunching data...</p>
+                    </div>
+                    <div id="resultsArea" class="mt-2">
+                        <p class="text-muted-light text-center">Your GLOF risk assessment will appear here.</p>
+                    </div>
+                    <div id="errorArea" class="mt-2 alert alert-danger custom-alert-danger" style="display: none;">
+                        <!-- Errors will be shown here -->
+                    </div>
+                </div>
+            </aside>
+
+            <section class="map-area">
+                <div id="map"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- JS Libraries -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.3/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+     crossorigin=""></script>
+    <!-- Custom JS (your existing script.js) -->
+    <script src="script.js"></script>
+</body>
+</html>
+
+    
